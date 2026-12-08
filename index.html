@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для Дарины ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 24px;
+      display: grid; place-items: center; overflow: hidden;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffb6c9, #ffdeeb, #ffc0cb);
+    }
+    .container {
+      position: relative; z-index: 1; width: min(520px, 100%);
+      padding: 38px 26px; text-align: center;
+      background: rgba(255,255,255,.72); border-radius: 30px;
+      box-shadow: 0 15px 50px rgba(200,50,100,.2);
+      animation: appear 1s ease both;
+    }
+    .heart { font-size: 72px; animation: beat 1.2s infinite; }
+    h1 { color: #e83e70; font-size: clamp(29px, 7vw, 46px); margin: 18px 0; }
+    p { color: #a8325b; font-size: 19px; line-height: 1.6; }
+    button {
+      margin-top: 22px; padding: 14px 28px; border: 0; border-radius: 30px;
+      background: #ff5285; color: white; font-size: 18px; cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    button:hover { transform: scale(1.06); background: #e83e70; }
+    #message { display: none; margin-top: 22px; animation: appear .6s ease both; }
+    #message h2 { color: #d63368; }
+    .floating {
+      position: fixed; bottom: -50px; pointer-events: none; opacity: .7;
+      animation: floatUp linear forwards;
+    }
+    @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="heart">❤️</div>
+    <h1>Дарина, я тебя очень люблю!</h1>
+    <p>
+      Ты — особенный человек в моей жизни.<br>
+      Спасибо за то, что ты есть.<br>
+      Ты делаешь мои дни ярче и счастливее.
+    </p>
+    <button id="loveButton" type="button">Нажми сюда ❤️</button>
+    <section id="message" aria-live="polite">
+      <h2>Дарина ❤️</h2>
+      <p>Ты даже не представляешь, насколько ты мне дорога!</p>
+      <p>Я очень сильно тебя люблю! 💗</p>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById("loveButton");
+    const message = document.getElementById("message");
+    button.addEventListener("click", () => {
+      message.style.display = "block";
+      button.textContent = "Я люблю тебя ❤️";
+      button.disabled = true;
+    });
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "floating";
+      heart.textContent = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 25) + "px";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
